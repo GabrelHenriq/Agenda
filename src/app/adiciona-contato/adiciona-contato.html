@@ -1,0 +1,62 @@
+<h1>Agenda</h1>
+
+<form [formGroup]="formContato">
+    <div>
+        <label for="nome">Nome</label>
+        <input type="text" name="nome" id="nome"
+               formControlName="nome">
+    </div>
+    <div>
+        <label for="telefone">Telefone</label>
+        <input type="text" name="nome" id="telefone"
+               formControlName="telefone">
+    </div>
+    <div>
+        <label for="email">Email</label>
+        <input type="text" name="nome" id="email"
+               formControlName="email">
+    </div>
+    <div>
+        <label for="niver">Aniversário</label>
+        <input type="date" name="nome" id="niver"
+               formControlName="niver">
+    </div>
+    <div>
+        <label for="tipo">Tipo</label>
+        <select name="nome" id="tipo"
+                formControlName="tipo">
+            <option *ngFor="let op of opcoesContato"
+                    [value]="op">
+                {{op}}
+            </option>
+        </select>
+    </div>
+    <div>
+        <input type="button" value="Limpar" (click)="limparCampos()">
+        <input type="button" value="Adicionar"
+               [disabled]="formContato.invalid"
+               (click)="adicionar()">
+    </div>
+</form>
+
+<table>
+    @if(contatos.length != 0) {
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Email</th>
+            <th>Aniversário</th>
+            <th>Tipo</th>
+        </tr>
+    }
+    @for(pessoa of contatos; track pessoa) {
+        <tr>
+            <td>{{pessoa.nome}}</td>
+            <td>{{pessoa.telefone}}</td>
+            <td>{{pessoa.email}}</td>
+            <td>{{pessoa.niver | 
+                    date: 'dd/MM/yyyy':'GMT+03:00'}}</td>
+            <td>{{pessoa.tipo}}</td>
+        </tr>
+    }
+</table>
